@@ -15,4 +15,10 @@
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.24.2-preview.1" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\DotnetDddStarter.Application\DotnetDddStarter.Application.csproj" />
+    <ProjectReference Include="..\DotnetDddStarter.Domain\DotnetDddStarter.Domain.csproj" />
+    <ProjectReference Include="..\DotnetDddStarter.Infrastructure\DotnetDddStarter.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>

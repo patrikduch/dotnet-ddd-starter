@@ -1,3 +1,7 @@
+using DotnetDddStarter.Application.Orders;
+using DotnetDddStarter.Domain.Orders;
+using DotnetDddStarter.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -5,6 +9,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+
+// DI: bind the Domain interface to the Infrastructure implementation.
+// Singleton only because it's in-memory; with EF Core it would be Scoped.
+builder.Services.AddSingleton<IOrderRepository, InMemoryOrderRepository>();
+builder.Services.AddScoped<PlaceOrderHandler>();
 
 var app = builder.Build();
 
