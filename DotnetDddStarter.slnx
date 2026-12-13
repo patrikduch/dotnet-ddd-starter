@@ -4,4 +4,5 @@
   </Project>
   <Project Path="src/DotnetDddStarter.API/DotnetDddStarter.csproj" />
   <Project Path="src/DotnetDddStarter.Application/DotnetDddStarter.Application.csproj" />
+  <Project Path="src/DotnetDddStarter.Domain/DotnetDddStarter.Domain.csproj" />
 </Solution>
