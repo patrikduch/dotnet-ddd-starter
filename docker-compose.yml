@@ -1,0 +1,6 @@
+services:
+  dotnetdddstarter:
+    image: ${DOCKER_REGISTRY-}dotnetdddstarter
+    build:
+      context: .
+      dockerfile: src/DotnetDddStarter.API/Dockerfile
