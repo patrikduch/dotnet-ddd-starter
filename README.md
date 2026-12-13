@@ -1,5 +1,8 @@
 # dotnet-ddd-starter
 
+## Architecture
+
+![Clean Architecture](images/architecture_overview.png)
 
 ## License
 
