@@ -1,5 +1,7 @@
 ﻿namespace DotnetDddStarter.Controllers;
 
+using DotnetDddStarter.API.Contracts.Orders;
+using DotnetDddStarter.API.Mappers;
 using DotnetDddStarter.Application.Orders;
 using DotnetDddStarter.Domain.Orders;
 using Microsoft.AspNetCore.Mvc;
@@ -38,39 +40,21 @@ public sealed class OrdersController : ControllerBase
     }
 
     [HttpGet("{id:guid}")]
-    public async Task<IActionResult> GetById(Guid id, CancellationToken ct)
+    [ProducesResponseType<OrderResponse>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<OrderResponse>> GetById(Guid id, CancellationToken ct)
     {
         var order = await _orders.GetByIdAsync(new OrderId(id), ct);
         if (order is null) return NotFound();
 
-        return Ok(new
-        {
-            id = order.Id.Value,
-            customerId = order.CustomerId,
-            status = order.Status.ToString(),
-            currency = order.Currency,
-            total = order.Total.Amount,
-            placedAtUtc = order.PlacedAtUtc,
-            lines = order.Lines.Select(l => new
-            {
-                l.ProductSku,
-                l.Quantity,
-                unitPrice = l.UnitPrice.Amount,
-                lineTotal = l.LineTotal.Amount
-            })
-        });
+        return Ok(order.ToResponse());
     }
 
     [HttpGet]
-    public async Task<IActionResult> List(CancellationToken ct)
+    [ProducesResponseType<IReadOnlyList<OrderSummaryResponse>>(StatusCodes.Status200OK)]
+    public async Task<ActionResult<IReadOnlyList<OrderSummaryResponse>>> List(CancellationToken ct)
     {
         var orders = await _orders.ListAsync(ct);
-        return Ok(orders.Select(o => new
-        {
-            id = o.Id.Value,
-            status = o.Status.ToString(),
-            total = o.Total.Amount,
-            currency = o.Currency
-        }));
+        return Ok(orders.Select(o => o.ToSummaryResponse()).ToList());
     }
 }
