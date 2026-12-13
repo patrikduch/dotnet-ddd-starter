@@ -2,7 +2,7 @@
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>
-  <Project Path="src/DotnetDddStarter.API/DotnetDddStarter.csproj" />
+  <Project Path="src/DotnetDddStarter.API/DotnetDddStarter.API.csproj" />
   <Project Path="src/DotnetDddStarter.Application/DotnetDddStarter.Application.csproj" />
   <Project Path="src/DotnetDddStarter.Domain/DotnetDddStarter.Domain.csproj" />
   <Project Path="src/DotnetDddStarter.Infrastructure/DotnetDddStarter.Infrastructure.csproj" />

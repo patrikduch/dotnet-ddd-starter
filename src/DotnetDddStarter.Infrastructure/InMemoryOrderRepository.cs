@@ -32,4 +32,3 @@ public sealed class InMemoryOrderRepository : IOrderRepository
     // No-op for in-memory; represents a Unit-of-Work commit in a real impl.
     public Task SaveChangesAsync(CancellationToken ct = default) => Task.CompletedTask;
 }
-
