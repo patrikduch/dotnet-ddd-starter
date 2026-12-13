@@ -1,6 +1,5 @@
 ﻿namespace DotnetDddStarter.Domain.Orders;
 
-
 /// <summary>
 /// Repository CONTRACT for the Order aggregate.
 ///
