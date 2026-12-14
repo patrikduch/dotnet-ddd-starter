@@ -42,7 +42,7 @@ public sealed class OrdersController : ControllerBase
     [HttpGet("{id:guid}")]
     [ProducesResponseType<OrderResponse>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    public async Task<ActionResult<OrderResponse>> GetById(Guid id, CancellationToken ct)
+    public async Task<IActionResult> GetById(Guid id, CancellationToken ct)
     {
         var order = await _orders.GetByIdAsync(new OrderId(id), ct);
         if (order is null) return NotFound();
@@ -52,7 +52,7 @@ public sealed class OrdersController : ControllerBase
 
     [HttpGet]
     [ProducesResponseType<IReadOnlyList<OrderSummaryResponse>>(StatusCodes.Status200OK)]
-    public async Task<ActionResult<IReadOnlyList<OrderSummaryResponse>>> List(CancellationToken ct)
+    public async Task<IActionResult> List(CancellationToken ct)
     {
         var orders = await _orders.ListAsync(ct);
         return Ok(orders.Select(o => o.ToSummaryResponse()).ToList());
